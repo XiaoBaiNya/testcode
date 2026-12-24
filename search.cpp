@@ -35,52 +35,55 @@ public:
     Positions.clear();
     Initialization();
   }
-  std::vector<Index> Search(const std::string &tartget_text) {
-    if (tartget_text.empty()) {
+  std::vector<Index> Search(const std::string &target_text) {
+    if (target_text.empty()) {
       return {};
     }
-    std::string unique_text;
-    std::unordered_set<char> hash;
-    for (const auto &ch : tartget_text) {
-      if (hash.insert(ch).second) {
-        unique_text += ch;
+    std::string unique_chars;
+    std::unordered_set<char> visited;
+    for (const auto &ch : target_text) {
+      if (visited.insert(ch).second) {
+        unique_chars += ch;
       }
     }
     char min_char;
-    size_t min = SIZE_MAX;
-    for (const auto &ch : unique_text) {
+    size_t min_count = SIZE_MAX;
+    for (const auto &ch : unique_chars) {
       auto it = Positions.find(ch);
       if (it == Positions.end()) {
         return {};
       }
-      if (it->second.size() < min) {
-        min = it->second.size();
+      if (it->second.size() < min_count) {
+        min_count = it->second.size();
         min_char = ch;
       }
     }
-    size_t hit = 0;
-    for (size_t i = 0; i < tartget_text.size(); ++i) {
-      if (tartget_text[i] == min_char) {
-        hit = i;
+    size_t offset = 0;
+    for (size_t i = 0; i < target_text.size(); ++i) {
+      if (target_text[i] == min_char) {
+        offset = i;
         break;
       }
     }
     std::vector<Index> result;
-    for (size_t i = 0; i < min; ++i) {
+    for (size_t i = 0; i < min_count; ++i) {
       size_t pos = Positions[min_char][i];
-      int start = pos - hit;
-      if (start < 0 || start + tartget_text.size() > text.size()) {
+      if (pos < offset) {
+        continue;
+      }
+      size_t start = pos - offset;
+      if (start + target_text.size() > text.size()) {
         continue;
       }
       bool match = true;
-      for (size_t j = 0; j < tartget_text.size(); ++j) {
-        if (tartget_text[j] != text[j + start]) {
+      for (size_t j = 0; j < target_text.size(); ++j) {
+        if (target_text[j] != text[j + start]) {
           match = false;
           break;
         }
       }
       if (match) {
-        result.push_back(Index(start, start + tartget_text.size() - 1));
+        result.push_back(Index(start, start + target_text.size() - 1));
       }
     }
     return result;
