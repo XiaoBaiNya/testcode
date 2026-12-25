@@ -34,7 +34,7 @@ public:
     Positions.clear();
     Initialization();
   }
-  std::vector<Index> Search(const std::string &target_text) {
+  std::vector<Index> Search(const std::string &target_text) const {
     if (target_text.empty()) {
       return {};
     }
@@ -57,8 +57,8 @@ public:
       }
     }
     std::vector<Index> result;
-    for (size_t i = 0; i < min_count; ++i) {
-      size_t pos = Positions[min_char][i];
+    const auto &position = Positions.at(min_char);
+    for (const auto &pos : position) {
       if (pos < offset) {
         continue;
       }
