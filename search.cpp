@@ -39,30 +39,22 @@ public:
     if (target_text.empty()) {
       return {};
     }
-    std::string unique_chars;
-    std::unordered_set<char> visited;
-    for (const auto &ch : target_text) {
-      if (visited.insert(ch).second) {
-        unique_chars += ch;
-      }
-    }
     char min_char;
     size_t min_count = SIZE_MAX;
-    for (const auto &ch : unique_chars) {
-      auto it = Positions.find(ch);
-      if (it == Positions.end()) {
-        return {};
-      }
-      if (it->second.size() < min_count) {
-        min_count = it->second.size();
-        min_char = ch;
-      }
-    }
     size_t offset = 0;
+    std::unordered_set<char> visited;
     for (size_t i = 0; i < target_text.size(); ++i) {
-      if (target_text[i] == min_char) {
-        offset = i;
-        break;
+      char ch = target_text[i];
+      if (visited.insert(ch).second) {
+        auto it = Positions.find(ch);
+        if (it == Positions.end()) {
+          return {};
+        }
+        if (it->second.size() < min_count) {
+          min_count = it->second.size();
+          min_char = ch;
+          offset = i;
+        }
       }
     }
     std::vector<Index> result;
