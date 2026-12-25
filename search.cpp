@@ -57,8 +57,7 @@ public:
       }
     }
     std::vector<Index> result;
-    const auto &position = Positions.at(min_char);
-    for (const auto &pos : position) {
+    for (const auto &pos : Positions.at(min_char)) {
       if (pos < offset) {
         continue;
       }
@@ -84,11 +83,11 @@ int main() {
   std::string a = "001122334455660112";
   std::string b = "0112";
   Text s(a);
-  for (const auto &it : s.Search(b)) {
-    std::cout << it.start << " " << it.end << std::endl;
+  for (const auto &[start, end] : s.Search(b)) {
+    std::cout << start << " " << end << std::endl;
   }
   s.Set("");
-  for (const auto &it : s.Search("660")) {
-    std::cout << it.start << " " << it.end << std::endl;
+  for (const auto &[start, end] : s.Search("660")) {
+    std::cout << start << " " << end << std::endl;
   }
 }
