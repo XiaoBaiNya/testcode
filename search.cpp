@@ -20,7 +20,7 @@ struct Index {
 class Text {
 private:
   std::string text;
-  std::unordered_map<char, std::vector<int>> Positions;
+  std::unordered_map<char, std::vector<size_t>> Positions;
   void Initialization() {
     for (size_t i = 0; i < text.size(); ++i) {
       Positions[text[i]].push_back(i);
