@@ -5,7 +5,6 @@
  * @Indent: 2 spaces
  */
 
-#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <string>
@@ -16,7 +15,7 @@
 struct Index {
   size_t start;
   size_t end;
-  Index(int s, int e) : start(s), end(e) {}
+  Index(size_t s, size_t e) : start(s), end(e) {}
 };
 class Text {
 private:
